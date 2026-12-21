@@ -1,0 +1,32 @@
+{
+  "name": "sdd-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "多角色協作專案／工單與審批 SaaS（OpenSpec Spec-Driven Development 範例）",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "spec:validate": "openspec validate --all --strict --no-interactive",
+    "spec:list": "openspec list",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run build -w @sdd/shared && npm run typecheck --workspaces",
+    "test": "vitest run",
+    "test:unit": "vitest run packages/shared/test apps/api/test/unit",
+    "test:integration": "vitest run apps/api/test/integration",
+    "test:web": "vitest run apps/web/test",
+    "dev": "npm run build -w @sdd/shared && concurrently -k \"npm run dev -w @sdd/shared\" \"npm run dev -w @sdd/api\" \"npm run dev -w @sdd/web\""
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "^2.4.1",
+    "@types/node": "^22",
+    "concurrently": "^9",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

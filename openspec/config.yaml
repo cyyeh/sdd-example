@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  Language: zh-TW
+  All artifacts must be written in zh-TW.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: sdd-example — 多角色協作專案／工單與審批 SaaS，示範 OpenSpec SDD 多輪演進。
+  Tech stack (fixed by Change 1 design):
+  - npm workspaces monorepo: packages/shared（Zod schema、型別、RBAC 權限矩陣）、apps/api（Fastify 5 + Drizzle ORM + PostgreSQL）、apps/web（React + Vite，繁體中文、響應式）。
+  - Node.js 22、TypeScript strict、Zod 4（>=4.2）。
+  - 測試：Vitest（後端單元／API 整合，整合測試以 PGlite 執行同一套 migration）、Vitest + React Testing Library + MSW（前端關鍵流程）。
+  - 執行：Dockerfile + compose.yaml 一鍵啟動（db 健康檢查 → migration → 冪等 seed → 啟動服務）。
+  Evolution plan:
+  - Change 1 add-mvp-baseline：認證、RBAC、專案／工單 CRUD、評論、篩選搜尋。
+  - Change 2：多階段審批狀態機、退回機制、稽核日誌（以 MODIFIED/ADDED delta 演進 ticket-management 等規格）。
+  - Change 3：站內模擬通知、統計儀表板。
+  Non-goals: 真實金流／簡訊／Email、外部 OAuth/SSO、雲端部署／K8s／CI-CD、壓力測試。
+skillsScope: project
+
+rules:
+  proposal:
+    - 明確列出 Out of Scope，並註明屬於後續哪一輪 Change。
+  specs:
+    - 每個 Requirement 至少一個 Scenario，Scenario 須可轉成自動化測試。
+    - 涉及權限的 Requirement 必須含「被拒絕」的 Scenario（401 或 403）。
+  tasks:
+    - 每個功能群組須包含對應的自動化測試任務。
+    - 最後一組任務須為驗證（測試全數通過、openspec validate --strict）。

@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/dist
+**/coverage
+openspec
+.agents
+.claude
+.grok
+**/.env
+**/.env.*

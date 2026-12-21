@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797829988299,
+      "tag": "0000_mvp_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797834829522,
+      "tag": "0001_approval_workflow_audit_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797838391911,
+      "tag": "0002_notifications_dashboard",
+      "breakpoints": true
+    }
+  ]
+}
