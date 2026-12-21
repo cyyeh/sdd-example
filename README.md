@@ -2,7 +2,7 @@
 
 以 [Fission-AI/OpenSpec](https://github.com/Fission-AI/openspec) 的 Spec-Driven Development（SDD）流程，從空白倉庫分三輪演進的「多角色協作專案／工單與審批 SaaS」。系統以 TypeScript 全端（React + Vite、Fastify、共用 Zod schema）搭配 PostgreSQL，透過 Docker Compose 一鍵啟動。介面為繁體中文，桌面與行動版面皆可操作。
 
-本專案全程透過 Harness Relay 的專案功能建置，涵蓋需求釐清、三輪 OpenSpec SDD 演進、整合驗收到 GitHub 原始碼發布。
+本專案全程透過 [Harness Relay](https://harnessrelay.app/zh-TW/) 的專案功能建置，涵蓋需求釐清、三輪 OpenSpec SDD 演進、整合驗收到 GitHub 原始碼發布。
 
 - 想先操作系統：看[快速開始](#3-快速開始docker-compose-一鍵啟動)與[測試帳號](#5-預設測試帳號與權限對照)。
 - 想接手開發：看[本機開發](#4-本機開發)與[自動化測試](#7-自動化測試與驗證指令)。
